@@ -1,0 +1,19 @@
+{
+  "name": "login",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "cf build",
+    "deploy": "cf deploy --prebuilt"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
+    "cf": "1.1.0",
+    "esbuild": "0.28.2",
+    "vite": "8.4.2"
+  }
+}
