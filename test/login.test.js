@@ -107,3 +107,25 @@ test('cannot remove last passkey or manage keys with a stale session',async t=>{
   assert.equal((await remove()).status,401);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM passkeys').get().n,1);
 });
+
+test('LogicMap only uses its registered callback and receives profile access', async t=>{
+  const {req,auth,token}=await setup(t);
+  const client={client_id:'logicmap',redirect_uri:'https://paper.thanejoss.com/api/auth/callback'};
+  for (const invalid of [
+    {client_id:'logicmap'},
+    {...client,redirect_uri:client.redirect_uri+'?returnTo=/'},
+    {...client,scope:'profile usage:read'}
+  ]) assert.equal((await auth(invalid)).result.status,400);
+  const {result,grant}=await auth(client);
+  assert.equal(result.status,303);
+  const callback=new URL(result.headers.get('location'));
+  assert.equal(callback.origin+callback.pathname,client.redirect_uri);
+  const exchanged=await token(grant);
+  assert.equal(exchanged.status,200);
+  const {access_token}=await exchanged.json();
+  const user=await (await req('/oauth/userinfo',{headers:{authorization:'Bearer '+access_token}})).json();
+  assert.equal(user.client_id,'logicmap');
+  assert.equal(user.scope,'profile');
+  assert.equal(user.sub,'alice');
+  assert.equal(user.passkeys,undefined);
+});

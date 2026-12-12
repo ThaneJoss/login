@@ -4,6 +4,7 @@
   const byId = (id) => document.getElementById(id);
   const mode = document.body.dataset.mode;
   const loginOrigin = "https://login.thanejoss.com";
+  const paperOrigin = "https://paper.thanejoss.com";
   const fileOrigin = "https://file.thanejoss.com";
   const accountOrigin = "https://account.thanejoss.com";
   const status = byId("status");
@@ -85,7 +86,7 @@
     const { redirect } = await post(path, body);
     if (!redirect || typeof redirect !== "string") throw new Notice(retryMessage);
     const next = new URL(redirect, location.origin);
-    if (![loginOrigin, fileOrigin, accountOrigin].includes(next.origin) ||
+    if (![loginOrigin, fileOrigin, accountOrigin, paperOrigin].includes(next.origin) ||
         next.protocol !== "https:" || next.username || next.password) {
       throw new Notice("无法安全跳转，请返回登录页重试。");
     }

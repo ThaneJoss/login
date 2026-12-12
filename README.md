@@ -9,6 +9,7 @@
 | 客户端 | 精确回调地址 | 授权范围 |
 | --- | --- | --- |
 | account | https://account.thanejoss.com/oauth/callback | profile usage:read |
+| logicmap | https://paper.thanejoss.com/api/auth/callback | profile |
 | file-transfer | https://file.thanejoss.com/api/auth/callback | profile |
 
 1. 客户端在服务端生成独立的随机 state 与 PKCE verifier，各使用 32 个随机字节并编码为无填充 base64url。以安全的短期 Cookie 绑定浏览器。向 `GET /oauth/authorize` 提交 response_type=code、client_id、redirect_uri、scope、state、code_challenge、code_challenge_method=S256。挑战值使用 verifier 的 SHA-256 摘要并按 base64url 编码。
@@ -30,4 +31,4 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-上线后检查 `GET /health`、元数据及两个客户端的真实跳转、通行密钥验证和统一退出。生产 Worker 仅接受正式 HTTPS 来源。测试使用本地隔离 SQLite 数据库。
+上线后检查 `GET /health`、元数据及三个客户端的真实跳转、通行密钥验证和统一退出。生产 Worker 仅接受正式 HTTPS 来源。测试使用本地隔离 SQLite 数据库。

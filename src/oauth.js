@@ -2,6 +2,7 @@ import { ISSUER, HOME, digest, opaque, now, random, listKeys, parameters, body, 
 
 const clients = new Map([
   ['account', {label:'账户中心', redirect:'https://account.thanejoss.com/oauth/callback', scope:'profile usage:read'}],
+  ['logicmap', {label:'LogicMap 论文工作台', redirect:'https://paper.thanejoss.com/api/auth/callback', scope:'profile'}],
   ['file-transfer', {label:'文件中转站', redirect:'https://file.thanejoss.com/api/auth/callback', scope:'profile'}]
 ]);
 
